@@ -1,0 +1,74 @@
+# Prometheus Configuration for Load Testing Framework
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'load-testing-framework'
+
+# Alerting configuration (optional)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets:
+#           - alertmanager:9093
+
+# Rule files (optional)
+# rule_files:
+#   - "alert_rules.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'
+
+  # Backend API metrics
+  - job_name: 'load-testing-backend'
+    static_configs:
+      - targets: ['host.docker.internal:5000']
+        labels:
+          service: 'backend'
+    metrics_path: '/metrics'
+    scrape_interval: 5s
+
+  # Node Exporter - System metrics
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          service: 'infrastructure'
+
+  # k6 metrics (when using k6 with Prometheus Remote Write)
+  # k6 pushes metrics via remote write, so no scrape needed
+  # But you can scrape if using k6 with the Prometheus output
+  - job_name: 'k6'
+    static_configs:
+      - targets: ['host.docker.internal:5656']
+        labels:
+          service: 'k6'
+    scrape_interval: 5s
+    honor_labels: true
+
+  # JMeter Prometheus Listener (if enabled)
+  - job_name: 'jmeter'
+    static_configs:
+      - targets: ['host.docker.internal:9270']
+        labels:
+          service: 'jmeter'
+    scrape_interval: 5s
+    honor_labels: true
+
+  # Target application being tested (optional)
+  # - job_name: 'target-app'
+  #   static_configs:
+  #     - targets: ['your-app:8080']
+  #       labels:
+  #         service: 'target'
+
+# Remote write configuration for k6
+remote_write:
+  - url: "http://prometheus:9090/api/v1/write"

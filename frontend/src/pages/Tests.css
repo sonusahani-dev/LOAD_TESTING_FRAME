@@ -1,0 +1,159 @@
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+/* Filters */
+.filters-bar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.search-form {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-500);
+}
+
+.search-input {
+    padding-left: 2.75rem;
+}
+
+.filters {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.filters .form-select {
+    min-width: 140px;
+}
+
+/* Table */
+.table-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.test-link {
+    color: var(--white);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.test-link:hover {
+    color: var(--primary-light);
+}
+
+.url-cell {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    color: var(--gray-400);
+    font-size: 0.875rem;
+}
+
+.type-badge {
+    font-size: 0.75rem;
+    text-transform: capitalize;
+    color: var(--gray-300);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-buttons .btn-icon {
+    width: 32px;
+    height: 32px;
+}
+
+/* Empty Table */
+.empty-table {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    color: var(--gray-400);
+    text-align: center;
+}
+
+.empty-table svg {
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-table h3 {
+    color: var(--white);
+    margin-bottom: 0.5rem;
+}
+
+.empty-table p {
+    margin-bottom: 1.5rem;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-700);
+}
+
+.pagination-info {
+    color: var(--gray-400);
+    font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .filters-bar {
+        flex-direction: column;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .filters .form-select {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 800px;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
